@@ -125,7 +125,9 @@ let hfOk = false;
     timeout: 300000,
     env: { ...process.env, HYPERFRAMES_SKIP_SKILLS: "1", HYPERFRAMES_NO_UPDATE_CHECK: "1" },
   });
-  const version = r.out.split("\n").filter(Boolean).pop();
+  // Versionsnummer aus der ganzen Ausgabe lesen: npx haengt beim ersten Lauf eigene Zeilen an ("npm notice ...").
+  const lines = r.out.split("\n").map((l) => l.trim()).filter(Boolean);
+  const version = (lines.filter((l) => /^v?\d+\.\d+\.\d+\S*$/.test(l)).pop() ?? (r.out.match(/\d+\.\d+\.\d+/) || [])[0] ?? lines.pop() ?? "").replace(/^v/, "");
   if (r.ok && version && version.includes(HF_VERSION.replace(/^\^|~/, ""))) {
     hfOk = true;
     add("Hyperframes-CLI", "pass", `hyperframes@${version} ueber npx`);

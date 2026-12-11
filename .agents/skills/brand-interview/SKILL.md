@@ -54,13 +54,21 @@ komplette Identität stillschweigend und übernimm nie eine fremde Marke als die
 
 ## Beweis am Beispiel
 
-Rendere ein Beispiel mit den neuen Tokens und zeig das Bild:
+Rendere ein Beispiel mit den neuen Tokens und den Texten der Marke und zeig das Bild. Ohne eigene Texte stünden
+im Bild die Demo-Namen des Beispiels ("Lena Berg", "fjordlicht.example"), das sieht aus, als wäre die Marke nicht
+ersetzt. Schreib deshalb zuerst eine kleine Werte-Datei `brand/examples/vars-lower-third.json` (eine Datei statt
+`--vars '{...}'`, weil JSON in der Windows-Befehlszeile leicht kaputtgeht):
 
-```bash
-node scripts/render.mjs lower-third --quality draft --png 3.5
+```json
+{ "name": "<Markenname>", "role": "<Claim oder ein Satz zur Marke>", "tag": "<Kanalname oder Website, sonst der Markenname>" }
 ```
 
-Das PNG liegt neben dem MP4 in `library/lower-third/previews/`. Wenn der Mensch zwei Richtungen
+```bash
+node scripts/render.mjs lower-third --quality draft --png 3.5 --vars-file brand/examples/vars-lower-third.json
+```
+
+Das PNG liegt neben dem MP4 in `library/lower-third/previews/`. Prüfe im Bild, dass Name und Farben der Marke zu
+sehen sind und kein Demo-Text. Wenn der Mensch zwei Richtungen
 vergleichen will, lege die zweite als `brand/examples/tokens-<name>.json` ab und rendere mit
 `--tokens brand/examples/tokens-<name>.json --output library/lower-third/previews/<name>.mp4`. Der Quelltext
 des Beispiels ändert sich dabei nicht.
